@@ -59,7 +59,7 @@ class Plant:
 
     @staticmethod
     def chack_year_old(year_old: int) -> None:
-        if year_old >= 365:
+        if year_old > 365:
             print(f"Is {year_old} days more than a year? -> True")
         else:
             print(f"Is {year_old} days more than a year? -> False")

@@ -67,16 +67,13 @@ class Tree(Plant):
     def __init__(self, name: str, height: float, age: int, trunk_diameter: float) -> None:
         super().__init__(name, height, age)
         self.trunk_diameter = trunk_diameter
-        self.produce_shade_bool = False
 
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self.trunk_diameter}cm")
-        if self.produce_shade_bool:
-            print(f"Tree {self.name} now produces a shade of {self._height}cm long and {self.trunk_diameter}cm wide.")
 
     def produce_shade(self) -> None:
-        self.produce_shade_bool = True
+        print(f"Tree {self.name} now produces a shade of {self._height}cm long and {self.trunk_diameter}cm wide.")
 
 
 class Vegetable(Plant):
@@ -115,7 +112,6 @@ if __name__ == "__main__":
     oak.show()
     print("[asking the oak to produce shade]")
     oak.produce_shade()
-    oak.show()
     print("=== Vegetable")
     tomato = Vegetable("Tomato", 5.0, 10, "April")
     tomato.show()
