@@ -3,7 +3,7 @@ class Plant:
         self.name = name
         if height < 0:
             print(f"{self.name}: Error, height can't be negative")
-            self._height = 0
+            self._height = 0.0
         else:
             self._height = height
         if age < 0:
@@ -20,7 +20,8 @@ class Plant:
             self._show = 0
 
         def print_stats(self) -> None:
-            print(f"Stats: {self._grow} grow, {self._age} age, {self._show} show")
+            print(f"Stats: {self._grow} grow, {self._age} age,"
+                  f"{self._show} show")
 
     def show(self) -> None:
         print(f"{self.name}: {self._height}cm, {self._age} days old")
@@ -102,9 +103,10 @@ class Seed(Flower):
 
 
 class Tree(Plant):
-    def __init__(self, name: str, height: float, age: int, trunk_diameter: float) -> None:
+    def __init__(self, name: str, height: float,
+                 age: int, trunk_diameter: float) -> None:
         super().__init__(name, height, age)
-        self._stats = self.TreeStats()
+        self._stats: Tree.TreeStats = self.TreeStats()
         self.trunk_diameter = trunk_diameter
         self.produce_shade_bool = False
 
@@ -121,7 +123,8 @@ class Tree(Plant):
         super().show()
         print(f" Trunk diameter: {self.trunk_diameter}cm")
         if self.produce_shade_bool:
-            print(f"Tree {self.name} now produces a shade of {self._height}cm long and {self.trunk_diameter}cm wide.")
+            print(f"Tree {self.name} now produces a shade of "
+                  f"{self._height}cm long and {self.trunk_diameter}cm wide.")
 
     def produce_shade(self) -> None:
         self.produce_shade_bool = True
@@ -129,7 +132,8 @@ class Tree(Plant):
 
 
 class Vegetable(Plant):
-    def __init__(self, name: str, height: float, age: int, harvest_season: str) -> None:
+    def __init__(self, name: str, height: float,
+                 age: int, harvest_season: str) -> None:
         super().__init__(name, height, age)
         self.harvest_season = harvest_season
         self.nutritional_value = 0

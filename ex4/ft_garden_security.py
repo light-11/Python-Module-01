@@ -3,7 +3,7 @@ class Plant:
         self.name = name
         if height < 0:
             print(f"{self.name}: Error, height can't be negative")
-            self._height = 0
+            self._height = 0.0
         else:
             self._height = height
         if age < 0:
